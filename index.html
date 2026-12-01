@@ -24,10 +24,10 @@
   <meta name="twitter:image" content="https://cataplum1414.github.io/tu-sombra-digital/assets/story/cartografo-horizontal.webp">
   <meta name="twitter:image:alt" content="El Cartógrafo, encapuchado, observa bajo la lluvia una calle nocturna de Alcalá.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="styles.css?v=wet-glass-sharp-20261124">
-  <script type="module" src="script.js?v=wet-glass-sharp-20261124"></script>
-  <script src="visit-counter.js?v=counter-20261123" defer></script>
-  <script type="module" src="motion.js?v=alcala-audio-adaptativo-20261123"></script>
+  <link rel="stylesheet" href="styles.css?v=20261201b">
+  <script type="module" src="script.js?v=20261201"></script>
+  <script src="visit-counter.js?v=20261201" defer></script>
+  <script type="module" src="motion.js?v=20261201"></script>
 </head>
 <body>
   <header class="topbar">
@@ -42,11 +42,11 @@
       </p>
     </div>
     <button class="language-toggle" id="language-toggle" type="button" aria-label="Switch to English">EN</button>
-    <button class="screen-mode-shortcut" id="screen-mode-shortcut" type="button" aria-pressed="false" aria-label="Activar la vista inmersiva. Gira el teléfono." data-i18n-aria="rotatePrompt">
+    <button class="screen-mode-shortcut" id="screen-mode-shortcut" type="button" aria-pressed="false" aria-label="Ver la escena en horizontal. Gira el teléfono." data-i18n-aria="rotatePrompt">
       <span class="screen-mode-shortcut__icon" aria-hidden="true">⤢</span>
       <span id="screen-mode-short-label" data-i18n="normalScreen">Normal</span>
     </button>
-    <button class="sound-control sound-control--header" id="sound-toggle" type="button" aria-pressed="false" aria-label="Activar música y ambiente" data-i18n-aria="soundOffLabel">
+    <button class="sound-control sound-control--header" id="sound-toggle" type="button" aria-pressed="false" aria-label="Encender música y sonidos de ambiente. Los sonidos al tocar seguirán activos." data-i18n-aria="soundOffLabel">
       <span class="sound-control__icon" aria-hidden="true">♫</span>
       <span id="sound-label" data-i18n="music">Música</span>
       <span class="sound-control__state" id="sound-state">OFF</span>
@@ -63,7 +63,7 @@
       <div class="opening__fluorescent" aria-hidden="true"></div>
       <div class="opening__copy">
         <p class="campaign-kicker" data-i18n="openingKicker">Artículo 12 · Declaración Universal de los Derechos Humanos</p>
-        <h1 id="opening-title" data-i18n-html="openingTitle">El Cartógrafo<br><em>ya sabe por dónde vas.</em></h1>
+        <h1 id="opening-title" data-i18n-html="openingTitle">El Cartógrafo<br><em>sabe dónde estás.</em></h1>
         <p class="opening__lead copy-justify" data-i18n="openingLead">Una foto y la hora pueden mostrar dónde estás. Lo que elijas cambiará la historia.</p>
         <div class="view-modes" role="group" aria-label="Elige cómo ver la historia." data-i18n-aria="viewModesLabel">
           <button class="view-mode-option is-selected" id="mode-normal" type="button" aria-pressed="true">
@@ -76,7 +76,7 @@
         <button class="button button--light" id="start-story" type="button" aria-controls="recorrido">
           <span data-i18n="enterStory">Entrar en la historia</span><span class="button__icon" aria-hidden="true">↘</span>
         </button>
-        <p class="microcopy" data-i18n="openingNote">Historia inventada. La música es opcional. No guardamos tus respuestas.</p>
+        <p class="microcopy" data-i18n="openingNote">Activa el sonido: oirás el fluorescente y verás la lluvia sobre la pantalla. No guardamos tus respuestas.</p>
       </div>
       <div class="opening__evidence" aria-hidden="true"><span>23:17</span><i></i><span>CALLE MAYOR</span></div>
     </section>
@@ -93,7 +93,7 @@
       </div>
       <div class="story__topline"><span id="scene-place">CALLE MAYOR · CASA NATAL DE CERVANTES</span><span id="progress-number">ESCENA 1 DE 4</span></div>
       <div class="scene-interruption" id="scene-interruption" role="status" aria-live="polite" hidden></div>
-      <div class="story__hotspots" id="scene-hotspots" role="group" aria-label="Explora los elementos de la escena" data-i18n-aria="exploreScene"></div>
+      <div class="story__hotspots" id="scene-hotspots" role="group" aria-label="Toca un objeto para ver una pista" data-i18n-aria="exploreScene"></div>
       <div class="story__content" id="scene">
         <p class="story__kicker" id="scene-kicker">CALLE MAYOR · 23:17</p>
         <h2 id="story-title" tabindex="-1">¿Subes esta foto ahora?</h2>
@@ -122,7 +122,7 @@
         <div class="ending__article">
           <p class="ending__article-kicker" data-i18n="articleKicker">ARTÍCULO 12 · DECLARACIÓN UNIVERSAL DE LOS DERECHOS HUMANOS</p>
           <h3 data-i18n="articleTitle">Tu vida privada merece protección.</h3>
-          <p class="copy-justify" data-i18n="articleSummary">El artículo 12 protege tu vida privada, tu familia, tu casa y tus mensajes. Nadie puede invadirlos sin una razón legal.</p>
+          <p class="copy-justify" data-i18n="articleSummary">El artículo 12 protege tu vida privada, tu familia, tu casa y tus mensajes. Nadie puede meterse en ellos sin una razón legal.</p>
         </div>
         <details class="ending__details">
           <summary data-i18n="moreAboutArticle">Más sobre el artículo 12 y consejos</summary>
@@ -131,23 +131,23 @@
               <p class="ending__article-kicker" data-i18n="articleKicker">ARTÍCULO 12 · DECLARACIÓN UNIVERSAL DE LOS DERECHOS HUMANOS</p>
               <h3 data-i18n="articleTitle">Tu vida privada merece protección.</h3>
               <p class="copy-justify" data-i18n="articleFullText">Nadie será objeto de injerencias arbitrarias en su vida privada, su familia, su domicilio o su correspondencia, ni de ataques a su honra o a su reputación. Toda persona tiene derecho a la protección de la ley contra tales injerencias o ataques.</p>
-              <a class="ending__resource-link" id="un-declaration-link" data-i18n="unTextLink" href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank" rel="noreferrer">Lee el texto completo en Naciones Unidas ↗</a>
+              <a class="ending__resource-link" id="un-declaration-link" data-i18n="unTextLink" href="https://www.un.org/es/about-us/universal-declaration-of-human-rights" target="_blank" rel="noreferrer">Lee el artículo completo en Naciones Unidas ↗</a>
             </div>
             <h3 data-i18n="privacyTipsTitle">Protege tus datos sin dejar de vivir.</h3>
             <ul>
               <li class="copy-justify" data-i18n="tipLocation">No publiques tu ubicación en directo. Espera a salir del lugar.</li>
-              <li class="copy-justify" data-i18n="tipAudience">Revisa quién puede ver tus fotos. Mira si muestran dónde estás o a qué hora vas.</li>
-              <li class="copy-justify" data-i18n="tipPasswords">Usa contraseñas distintas y activa la verificación en dos pasos.</li>
-              <li class="copy-justify" data-i18n="tipThreat">Si alguien te amenaza, guarda una captura de pantalla y bloquea la cuenta. Cuéntaselo a alguien de confianza. Si estás en peligro, llama al 112.</li>
+              <li class="copy-justify" data-i18n="tipAudience">Revisa quién puede ver tus fotos. Evita mostrar el lugar y la hora.</li>
+              <li class="copy-justify" data-i18n="tipPasswords">Usa una contraseña distinta para cada cuenta. Activa la verificación en dos pasos.</li>
+              <li class="copy-justify" data-i18n="tipThreat">Si alguien te amenaza, guarda una captura y bloquea su cuenta. Cuéntaselo a alguien de confianza. Si estás en peligro, llama al 112.</li>
             </ul>
         <p class="copy-justify" data-i18n="responsibilityNote">Proteger tus datos ayuda. Si alguien invade tu intimidad, la culpa es de quien lo hace.</p>
-            <a class="ending__resource-link" data-i18n="aepdLink" href="https://www.aepd.es/areas-de-actuacion/internet-y-redes-sociales/protege-tu-privacidad" target="_blank" rel="noreferrer">Guías de privacidad de la AEPD ↗</a>
-            <p class="copy-justify"><span data-i18n="realPlaces">Escenarios ficticios inspirados en lugares reales:</span> <a class="ending__resource-link" data-i18n="cervantesHouse" href="https://www.turismoalcala.es/turismo/museo-casa-natal-de-cervantes/" target="_blank" rel="noreferrer">Casa Natal de Cervantes, Calle Mayor 48</a> · <a class="ending__resource-link" data-i18n="madridGate" href="https://www.turismoalcala.es/turismo/puerta-de-madrid-alcala-de-henares-y-recinto-amurallado/" target="_blank" rel="noreferrer">Puerta de Madrid y recinto amurallado</a>.</p>
+            <a class="ending__resource-link" data-i18n="aepdLink" href="https://www.aepd.es/areas-de-actuacion/internet-y-redes-sociales/protege-tu-privacidad" target="_blank" rel="noreferrer">Consejos de la AEPD para protegerte en internet ↗</a>
+            <p class="copy-justify"><span data-i18n="realPlaces">Lugares reales que inspiraron la historia:</span> <a class="ending__resource-link" data-i18n="cervantesHouse" href="https://www.turismoalcala.es/turismo/museo-casa-natal-de-cervantes/" target="_blank" rel="noreferrer">Casa Natal de Cervantes, Calle Mayor 48</a> · <a class="ending__resource-link" data-i18n="madridGate" href="https://www.turismoalcala.es/turismo/puerta-de-madrid-alcala-de-henares-y-recinto-amurallado/" target="_blank" rel="noreferrer">Puerta de Madrid y muralla</a>.</p>
             <p class="project-credit copy-justify"><span data-i18n="projectCredit">Proyecto realizado por</span> <strong>Jeisson Osorio Mesa</strong><span data-i18n="projectCreditRest">, quien actualmente cursa el Máster Universitario en Protección Internacional de los Derechos Humanos en la Universidad de Alcalá.</span></p>
           </div>
         </details>
         <div class="ending__links">
-          <a class="atlas-link" href="https://sukimalabs.com/atlasonu" target="_blank" rel="noreferrer"><span data-i18n="atlasQuestion">¿Quieres explorar otros proyectos de derechos humanos?</span><strong data-i18n="atlasLink">Visita ATLAS ONU ↗</strong></a>
+          <a class="atlas-link" href="https://sukimalabs.com/atlasonu" target="_blank" rel="noreferrer"><span data-i18n="atlasQuestion">¿Quieres ver otro proyecto?</span><strong data-i18n="atlasLink">Visita ATLAS ONU ↗</strong></a>
         </div>
         <aside class="ending__course-card" aria-labelledby="course-title">
           <h3 id="course-title" data-i18n="courseTitle">Conoce el Máster</h3>
@@ -156,7 +156,7 @@
         </aside>
         <div class="ending__share-card">
           <p class="ending__article-kicker" data-i18n="shareKicker">SI QUIERES COMPARTIR TUS RESPUESTAS</p>
-          <p class="copy-justify" id="share-summary" data-i18n="shareIntro">Comparte el recorrido que elegiste en esta historia.</p>
+          <p class="copy-justify" id="share-summary" data-i18n="shareIntro">Este fue tu camino en la historia.</p>
           <button class="share-ending" id="share-ending" type="button"><span data-i18n="shareButton">Compartir mis respuestas</span> <span aria-hidden="true">↗</span></button>
           <span class="share-status" id="share-status" role="status" aria-live="polite"></span>
         </div>
@@ -174,12 +174,12 @@
       </div>
       <p class="eyebrow"><span class="pulse" aria-hidden="true"></span> <span data-i18n="immersiveView">Vista inmersiva</span></p>
       <h2 id="rotation-guide-title" tabindex="-1" data-i18n="rotateTitle">Gira el teléfono.</h2>
-      <p class="copy-justify" data-i18n="rotateDescription">Gira el teléfono para ver la escena en horizontal. La historia continuará cuando lo gires.</p>
+      <p class="copy-justify" data-i18n="rotateDescription">Gira el teléfono para ver la escena en horizontal.</p>
       <button class="rotation-guide__normal" id="leave-immersive" type="button" data-i18n="backNormal">Volver a la vista normal</button>
     </div>
   </div>
 
-  <footer class="footer"><span data-i18n="footerProject">Proyecto para el Máster en Protección Internacional de los Derechos Humanos</span><span data-i18n="footerPrivacy">No guardamos tus decisiones ni tu ubicación.</span><span><span data-i18n="footerSound">Sonido:</span> <a href="assets/audio/FUENTES.md" data-i18n="soundCredits">Mixkit · fuentes y licencia</a></span></footer>
+  <footer class="footer"><span data-i18n="footerProject">Proyecto para el Máster en Protección Internacional de los Derechos Humanos</span><span data-i18n="footerPrivacy">No guardamos tus respuestas ni tu ubicación.</span><span><span data-i18n="footerSound">Sonido:</span> <a href="assets/audio/FUENTES.md" data-i18n="soundCredits">Mixkit · fuentes y licencia</a></span></footer>
   <script src="rain.js?v=cover-rain-20261124" defer></script>
 </body>
 </html>

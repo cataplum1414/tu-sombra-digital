@@ -1,6 +1,6 @@
 import { justify } from './assets/justif/dist/index.js';
 import { hyphenateEs } from './assets/justif/dist/hyphenate/es.js';
-import { getLanguage, setLanguage, text as localized, t } from './language.js?v=fluorescent-rain-beats-20261124';
+import { getLanguage, setLanguage, text as localized, t } from './language.js?v=20261201';
 
 const opening = document.querySelector('.opening');
 const story = document.querySelector('.story');
@@ -46,7 +46,7 @@ function applyTextLayout() {
   const paragraphs = [...document.querySelectorAll('.copy-justify')]
     .filter((paragraph) => paragraph.getClientRects().length > 0 && !paragraph.closest('.campaign-ending'));
   textLayoutController = paragraphs.length
-    ? justify(paragraphs, { hyphenate: hyphenateEs })
+    ? justify(paragraphs, getLanguage() === 'es' ? { hyphenate: hyphenateEs } : {})
     : undefined;
 }
 
@@ -64,7 +64,6 @@ let currentScene = -1;
 let riskScore = 0;
 let tensionLevel = 0;
 let lastDecision = '';
-let cartographerNoticed = false;
 let cafeEntranceRang = false;
 let soundOptedOut = false;
 const decisions = [];
@@ -427,10 +426,12 @@ function clearSceneInterruption() {
   window.clearTimeout(sceneInterruptionEffectTimer);
   window.clearTimeout(lampBuzzTimer);
   window.clearTimeout(lampBuzzStopTimer);
+  window.clearTimeout(soundscapeDuckTimer);
   sceneInterruptionTimer = 0;
   sceneInterruptionHideTimer = 0;
   sceneInterruptionRemoveTimer = 0;
   sceneInterruptionEffectTimer = 0;
+  soundscapeDuckTimer = 0;
   clearSceneAudio();
   lampBuzzTimer = 0;
   lampBuzzStopTimer = 0;
@@ -439,6 +440,10 @@ function clearSceneInterruption() {
     activeLampBuzz.currentTime = 0;
     if (activeSoundEffect === activeLampBuzz) activeSoundEffect = null;
     activeLampBuzz = null;
+  }
+  if (ambientOn) {
+    fadeAudioTo(licensedAmbience, ambienceTargetVolume, 240);
+    fadeAudioTo(storyMusic, musicTargetVolume, 240);
   }
   sceneInterruption.hidden = true;
   sceneInterruption.classList.remove('is-visible', 'is-leaving');
@@ -803,28 +808,35 @@ function renderEnding({ languageRefresh = false } = {}) {
   clearSceneInterruption();
   textLayoutController?.destroy();
   textLayoutController = undefined;
+  const hasPlayed = decisions.length > 0;
   const endedInCafe = ['share-private', 'post-cafe', 'return-light'].includes(lastDecision);
   const choseSupport = ['share-private', 'return-light'].includes(lastDecision);
   const finalImage = endedInCafe ? 'assets/story/alcala-cafe.webp?v=alcala-cafe-20261124' : 'assets/story/alcala-portal-v2.webp?v=cartografo-visible-20261124';
   if (!languageRefresh) setAmbientTrack(endedInCafe ? 'cafe' : 'street');
   endingBackdrop.style.backgroundImage = `url("${finalImage}")`;
-  endingKicker.textContent = localized(endedInCafe ? 'PLAZA DE CERVANTES \u00b7 CAF\u00c9 \u00b7 23:48' : 'PUERTA DE MADRID \u00b7 23:48', endedInCafe ? 'PLAZA DE CERVANTES \u00b7 CAF\u00c9 \u00b7 11:48 P.M.' : 'PUERTA DE MADRID \u00b7 11:48 P.M.');
-  endingTitle.innerHTML = lastDecision === 'post-cafe'
-    ? localized('La foto<br><em>da otra pista.</em>', 'The photo<br><em>gives another clue.</em>')
-    : lastDecision === 'return-light'
-      ? localized('Volviste<br><em>a la plaza.</em>', 'You went back<br><em>to the square.</em>')
-      : choseSupport
-        ? localized('Llegaste<br><em>con ayuda.</em>', 'You got there<br><em>with help.</em>')
-        : localized('Seguiste sola<br><em>bajo el arco.</em>', 'You continued<br><em>under the arch.</em>');
-  endingOutcome.textContent = lastDecision === 'post-cafe'
-    ? localized('Publicaste otra foto desde el caf\u00e9 y se reconoce la Plaza. Eso no te hace culpable. Nadie tiene derecho a seguirte ni a invadir tu intimidad.', 'You posted another photo from the caf\u00e9, and the square is recognizable. That does not make you guilty. No one has the right to follow you or invade your privacy.')
-    : lastDecision === 'open-portal'
-      ? localized('Seguiste sola bajo el arco de la Puerta de Madrid. El Cart\u00f3grafo es responsable de haberte seguido. Publicar una foto no te hace culpable ni le da permiso para invadir tu intimidad.', 'You continued alone beneath the Puerta de Madrid arch. The Cartographer is responsible for following you. Posting a photo does not make you guilty or give him permission to invade your privacy.')
-      : riskScore === 0
-        ? localized('Quitaste la ubicaci\u00f3n en directo, no compartiste tu rutina y pediste apoyo. Diste menos pistas. Todas las personas tienen derecho a la intimidad.', 'You removed live location, kept your routine private and asked for support. You shared fewer clues. Everyone has a right to privacy.')
+  endingKicker.textContent = !hasPlayed
+    ? localized('ART\u00cdCULO 12 \u00b7 TU SOMBRA DIGITAL', 'ARTICLE 12 \u00b7 YOUR DIGITAL SHADOW')
+    : localized(endedInCafe ? 'PLAZA DE CERVANTES \u00b7 CAF\u00c9 \u00b7 23:48' : 'PUERTA DE MADRID \u00b7 23:48', endedInCafe ? 'PLAZA DE CERVANTES \u00b7 CAF\u00c9 \u00b7 11:48 P.M.' : 'PUERTA DE MADRID \u00b7 11:48 P.M.');
+  endingTitle.innerHTML = !hasPlayed
+    ? localized('Tu vida privada<br><em>merece protecci\u00f3n.</em>', 'Your private life<br><em>deserves protection.</em>')
+    : lastDecision === 'post-cafe'
+      ? localized('La foto<br><em>da otra pista.</em>', 'The photo<br><em>gives another clue.</em>')
+      : lastDecision === 'return-light'
+        ? localized('Volviste<br><em>a la plaza.</em>', 'You went back<br><em>to the square.</em>')
         : choseSupport
-          ? localized('Cambiaste de rumbo y buscaste compa\u00f1\u00eda. Publicar una foto no justifica que alguien te siga. La responsabilidad es de quien lo hace.', 'You changed course and found company. Posting a photo does not justify anyone following you. The person doing it is responsible.')
-          : localized('El Cart\u00f3grafo junt\u00f3 la hora, el lugar y tus publicaciones para deducir tu recorrido. Esta historia es inventada. Compartir una imagen nunca da permiso para seguirte.', 'The Cartographer combined the time, place and your posts to work out your route. This story is fictional. Sharing an image never gives anyone permission to follow you.');
+          ? localized('Llegaste<br><em>con ayuda.</em>', 'You got there<br><em>with help.</em>')
+          : localized('Seguiste sola<br><em>bajo el arco.</em>', 'You continued<br><em>under the arch.</em>');
+  endingOutcome.textContent = !hasPlayed
+    ? localized('Esta secci\u00f3n resume el art\u00edculo 12 de la Declaraci\u00f3n Universal de los Derechos Humanos y consejos pr\u00e1cticos de privacidad. Puedes recorrer la historia interactiva desde el inicio cuando quieras.', 'This section summarizes Article 12 of the Universal Declaration of Human Rights and practical privacy tips. You can start the interactive story whenever you like.')
+    : lastDecision === 'post-cafe'
+      ? localized('Publicaste otra foto desde el caf\u00e9 y se reconoce la Plaza. Eso no te hace culpable. Nadie tiene derecho a seguirte ni a invadir tu intimidad.', 'You posted another photo from the caf\u00e9, and the square is recognizable. That does not make you guilty. No one has the right to follow you or invade your privacy.')
+      : lastDecision === 'open-portal'
+        ? localized('Seguiste sola bajo el arco de la Puerta de Madrid. El Cart\u00f3grafo es responsable de haberte seguido. Publicar una foto no te hace culpable ni le da permiso para invadir tu intimidad.', 'You continued alone beneath the Puerta de Madrid arch. The Cartographer is responsible for following you. Posting a photo does not make you guilty or give him permission to invade your privacy.')
+        : riskScore === 0
+          ? localized('Quitaste la ubicaci\u00f3n en directo, no compartiste tu rutina y pediste apoyo. Diste menos pistas. Todas las personas tienen derecho a la intimidad.', 'You removed live location, kept your routine private and asked for support. You shared fewer clues. Everyone has a right to privacy.')
+          : choseSupport
+            ? localized('Cambiaste de rumbo y buscaste compa\u00f1\u00eda. Publicar una foto no justifica que alguien te siga. La responsabilidad es de quien lo hace.', 'You changed course and found company. Posting a photo does not justify anyone following you. The person doing it is responsible.')
+            : localized('El Cart\u00f3grafo junt\u00f3 la hora, el lugar y tus publicaciones para deducir tu recorrido. Esta historia es inventada. Compartir una imagen nunca da permiso para seguirte.', 'The Cartographer combined the time, place and your posts to work out your route. This story is fictional. Sharing an image never gives anyone permission to follow you.');
   const answerLabels = {
     'live-location': copy('publiqu\u00e9 con mi ubicaci\u00f3n en directo', 'posted with my live location'),
     'remove-location': copy('publiqu\u00e9 sin etiqueta de ubicaci\u00f3n', 'posted without a location tag'),
@@ -845,8 +857,11 @@ function renderEnding({ languageRefresh = false } = {}) {
     'open-portal': copy('Segu\u00ed sola bajo el arco de la Puerta de Madrid.', 'I continued alone beneath the Puerta de Madrid arch.')
   };
   const endingLabel = endingLabels[lastDecision] ? sceneValue(endingLabels[lastDecision]) : localized('Mi recorrido terminó en Alcalá.', 'My story ended in Alcalá.');
-  shareSummary.textContent = `${t('restartSharePrefix')} ${answerRoute}. ${endingLabel} ${t('shareEndingTail')}`;
+  shareSummary.textContent = hasPlayed
+    ? `${t('restartSharePrefix')} ${answerRoute}. ${endingLabel} ${t('shareEndingTail')}`
+    : t('shareIntro');
   shareStatus.textContent = '';
+  opening.hidden = true;
   story.hidden = true;
   reveal.hidden = false;
   applyTextLayout();
@@ -864,7 +879,6 @@ function goToStory() {
   riskScore = 0;
   tensionLevel = 0;
   lastDecision = '';
-  cartographerNoticed = false;
   cafeEntranceRang = false;
   decisions.length = 0;
   story.dataset.risk = '0';
@@ -891,7 +905,6 @@ function restart() {
   riskScore = 0;
   tensionLevel = 0;
   lastDecision = '';
-  cartographerNoticed = false;
   cafeEntranceRang = false;
   currentScene = -1;
   decisions.length = 0;
@@ -909,7 +922,6 @@ function restart() {
 document.querySelector('#start-story').addEventListener('click', () => {
   if (!ambientOn && !soundOptedOut) {
     turnSoundOn();
-    playOpeningFluorescent();
   }
   goToStory();
 });
@@ -937,7 +949,6 @@ sceneHotspots.addEventListener('click', (event) => {
   applyTextLayout();
   const isThreat = hotspot.id === 'cartographer';
   if (isThreat) {
-    cartographerNoticed = true;
     sceneImageWrap.classList.remove('is-disturbed');
     sceneHotspots.classList.remove('is-disturbed');
     void sceneImageWrap.offsetWidth;
@@ -969,7 +980,6 @@ sceneHotspots.addEventListener('click', (event) => {
       duckSoundscapeFor(2100);
       playCartographerBreath();
     }
-    else if (currentScene === 3) playFootsteps(0.46);
   } else if (hotspot.id === 'gate') {
     if (ambientOn) navigator.vibrate?.([24, 38, 24]);
     sceneImageWrap.classList.add('is-door-touched');
@@ -1129,7 +1139,6 @@ const audioFadeFrames = new WeakMap();
 const soundEffects = {
   camera: 'assets/audio/camera-shutter.mp3',
   messageAlert: 'assets/audio/message-alert.mp3',
-  doorCreak: 'assets/audio/door-creak.mp3',
   footsteps: 'assets/audio/wet-pavement-steps.mp3',
   cafeDoorbell: 'assets/audio/cafe-doorbell.mp3',
   coffeeCup: 'assets/audio/coffee-cup-setdown.mp3',
@@ -1426,10 +1435,6 @@ function playStoneResonance() {
   } catch { playSoundEffect('distantThunder', 0.2, 0, 2200); }
 }
 
-function playDoorCreak() {
-  playSoundEffect('doorCreak', 0.66);
-}
-
 function playLampFlicker() {
   if (!ambientOn) return;
   window.clearTimeout(lampBuzzTimer);
@@ -1553,9 +1558,20 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden && ambientOn) {
     licensedAmbience.pause();
     Object.values(scorePlayers).forEach((player) => player.pause());
+    if (activeSoundEffect) {
+      activeSoundEffect.pause();
+      activeSoundEffect.currentTime = 0;
+      activeSoundEffect = null;
+    }
+    if (activeLampBuzz) {
+      activeLampBuzz.pause();
+      activeLampBuzz.currentTime = 0;
+      activeLampBuzz = null;
+    }
+    clearSceneAudio();
   } else if (!document.hidden && ambientOn) {
-    if (licensedAmbience.currentTime > 0) licensedAmbience.play().catch(() => turnSoundOff());
-    if (storyMusic.currentTime > 0) storyMusic.play().catch(() => {});
+    licensedAmbience.play().catch(() => turnSoundOff());
+    storyMusic.play().catch(() => {});
   }
 });
 
@@ -1576,4 +1592,9 @@ window.addEventListener('site-languagechange', () => {
 });
 
 setLanguage('es');
-applyTextLayout();
+const initialPreview = new URLSearchParams(window.location.search).get('preview');
+if (window.location.hash === '#derecho' || initialPreview === 'articulo-12-cartografo') {
+  renderEnding({ languageRefresh: true });
+} else {
+  applyTextLayout();
+}

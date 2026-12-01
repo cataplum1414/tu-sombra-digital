@@ -4,7 +4,19 @@ const VISIT_COUNTER_ENDPOINT = '';
 const visitCounter = document.querySelector('#visit-counter');
 const visitCount = document.querySelector('#visit-count');
 
+function formatVisitCount(visits) {
+  const locale = document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES';
+  return new Intl.NumberFormat(locale).format(visits);
+}
+
 if (VISIT_COUNTER_ENDPOINT && visitCounter && visitCount) {
+  window.addEventListener('site-languagechange', () => {
+    const visits = Number(visitCounter.dataset.visits);
+    if (Number.isSafeInteger(visits) && visits >= 1) {
+      visitCount.textContent = formatVisitCount(visits);
+    }
+  });
+
   fetch(VISIT_COUNTER_ENDPOINT, {
     method: 'POST',
     mode: 'cors',
@@ -18,7 +30,8 @@ if (VISIT_COUNTER_ENDPOINT && visitCounter && visitCount) {
     })
     .then(({ visits }) => {
       if (!Number.isSafeInteger(visits) || visits < 1) return;
-      visitCount.textContent = new Intl.NumberFormat('es-ES').format(visits);
+      visitCounter.dataset.visits = String(visits);
+      visitCount.textContent = formatVisitCount(visits);
       visitCounter.hidden = false;
     })
     .catch(() => {
