@@ -1,6 +1,6 @@
 # Contador de visitas
 
-El contador incrementa una vez por cada carga completa de la página. No deduplica por navegador o dirección IP, así que las visitas desde una misma red Wi-Fi se cuentan por separado.
+El contador incrementa una vez por cada sesión de pestaña abierta (`sessionStorage` local en el navegador del visitante, que no se envía al servidor y se borra al cerrar la pestaña). Las recargas en la misma pestaña consultan el total actual (`GET /visit`) sin volver a sumar. No deduplica por navegador o dirección IP, así que distintas pestañas o visitas desde una misma red Wi-Fi se cuentan por separado.
 
 El sitio estático de GitHub Pages no puede mantener un total compartido. El endpoint de Cloudflare Worker de `counter/` guarda únicamente el entero `visits` en un Durable Object. No lee ni almacena IP, agente de usuario, país, cookies, identificadores ni URL de procedencia. La observabilidad y los registros del Worker están desactivados en `counter/wrangler.toml`. Cloudflare recibe la petición y su IP de origen para prestar el servicio web; esa IP no la usa el código del contador ni se incluye en los registros del Worker.
 
