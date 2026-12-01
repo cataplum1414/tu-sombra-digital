@@ -548,7 +548,7 @@ body:is(.view-immersive) .cinematic-story .story__hotspots { transition-duration
   .campaign-opening .opening__lead { margin: 11px 0 13px; font-size: .9rem; line-height: 1.42; }
   .campaign-opening .view-modes { margin-bottom: 10px; }
   .campaign-opening .button { min-height: 48px; }
-  .opening__evidence { top: calc(70px + env(safe-area-inset-top)); right: 14px; }
+  .opening__evidence { top: calc(78px + env(safe-area-inset-top)); right: 14px; }
   .cinematic-story .story__image-wrap,
   .cinematic-story .story__hotspots { height: clamp(220px, 36svh, 285px); }
 }
