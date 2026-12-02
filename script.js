@@ -78,7 +78,7 @@ const scenes = [
     place: copy('CALLE MAYOR 48 \u00b7 CASA NATAL DE CERVANTES', '48 CALLE MAYOR \u00b7 CERVANTES BIRTHPLACE MUSEUM'),
     kicker: copy('CALLE MAYOR \u00b7 23:17', 'CALLE MAYOR \u00b7 11:17 P.M.'),
     title: copy('\u00bfPublicas la foto?', 'Do you post the photo?'),
-    exploreHint: copy('Toca la c\u00e1mara, la fachada o al Cart\u00f3grafo. Cada toque revela una pista.', 'Tap the camera, the fa\u00e7ade or the Cartographer. Each tap reveals a clue.'),
+    exploreHint: copy('Toca tu m\u00f3vil, la fachada o al Cart\u00f3grafo. Cada toque revela una pista.', 'Tap your phone, the fa\u00e7ade or the Cartographer. Each tap reveals a clue.'),
     body: copy('Son las 23:17. Est\u00e1s frente a la Casa Natal de Cervantes, en el n\u00famero 48 de Calle Mayor. Has fotografiado la fachada. La hora y lo que aparece detr\u00e1s pueden revelar d\u00f3nde est\u00e1s.', 'It is 11:17 p.m. You are outside Cervantes Birthplace Museum at 48 Calle Mayor. You took a photo of the fa\u00e7ade. The time and background can reveal where you are.'),
     prompt: copy('\u00bfQu\u00e9 haces con la foto?', 'What do you do with the photo?'),
     hotspots: [
@@ -94,7 +94,7 @@ const scenes = [
   {
     image: 'assets/story/alcala-reflection.webp?v=alcala-mayor-20261124',
     place: copy('CALLE MAYOR \u00b7 BAJO LOS SOPORTALES', 'CALLE MAYOR \u00b7 UNDER THE ARCADES'),
-    kicker: copy('CALLE MAYOR \u00b7 23:24', 'CALLE MAYOR \u00b7 11:24 P.M.'),
+    kicker: copy('23:24 \u00b7 RESPUESTA DESCONOCIDA', '11:24 P.M. \u00b7 UNKNOWN REPLY'),
     title: copy('\u00abS\u00e9 a qu\u00e9 hora vuelves\u00bb.', 'I know what time you come back.'),
     exploreHint: copy('Toca el m\u00f3vil, a la protagonista o el reflejo rojo. La pista aparece debajo.', 'Tap the phone, the woman or the red reflection. The clue appears below.'),
     body: () => riskScore > 0
@@ -102,8 +102,8 @@ const scenes = [
       : localized('Sigues por los soportales de Calle Mayor. Quitaste la etiqueta, pero la fachada y la hora siguen en la foto. Una cuenta desconocida responde: \u00abS\u00e9 a qu\u00e9 hora vuelves\u00bb.', 'You keep walking under Calle Mayor arcades. You removed the tag, but the fa\u00e7ade and time are still in the photo. An unknown account replies: I know what time you come back.'),
     prompt: copy('Te pregunta a qu\u00e9 hora sales. \u00bfQu\u00e9 haces?', 'The account asks what time you leave. What do you do?'),
     hotspots: [
-      { id: 'protagonist', label: copy('T\u00fa', 'You'), x: 36, y: 63, align: 'right', response: copy('El reflejo rojo aparece a tu espalda. No tienes que contestar ni acercarte.', 'The red reflection appears behind you. You do not have to answer or go closer.') },
-      { id: 'phone', label: copy('El m\u00f3vil', 'The phone'), x: 62, y: 55, align: 'center', response: copy('El m\u00f3vil vibra. La foto muestra la hora y un lugar reconocible. Nadie ha entrado en tu tel\u00e9fono: basta con ver lo que publicaste.', 'Your phone vibrates. The photo shows the time and a recognizable place. No one accessed your phone; what you posted was enough.') },
+      { id: 'protagonist', label: copy('T\u00fa', 'You'), x: 42, y: 42, align: 'right', response: copy('El reflejo rojo aparece a tu espalda. No tienes que contestar ni acercarte.', 'The red reflection appears behind you. You do not have to answer or go closer.') },
+      { id: 'phone', label: copy('El m\u00f3vil', 'The phone'), x: 62, y: 53, align: 'center', response: copy('El m\u00f3vil vibra. La foto muestra la hora y un lugar reconocible. Nadie ha entrado en tu tel\u00e9fono: basta con ver lo que publicaste.', 'Your phone vibrates. The photo shows the time and a recognizable place. No one accessed your phone; what you posted was enough.') },
       { id: 'cartographer', label: copy('El reflejo', 'The reflection'), x: 86, y: 48, align: 'left', response: copy('Tocas el cristal. La figura roja se mueve antes que tu reflejo. Oyes una risa al otro lado de la ventana.', 'You touch the glass. The red figure moves before your reflection does. A laugh comes from the other side of the window.') }
     ],
     choices: [
@@ -115,7 +115,7 @@ const scenes = [
     image: 'assets/story/alcala-plaza-exterior.webp?v=alcala-plaza-20261124',
     ambience: 'street',
     place: copy('PLAZA DE CERVANTES \u00b7 CAF\u00c9 DE LA PLAZA', 'PLAZA DE CERVANTES \u00b7 CAF\u00c9 ON THE SQUARE'),
-    kicker: copy('PLAZA DE CERVANTES \u00b7 23:32', 'PLAZA DE CERVANTES \u00b7 11:32 P.M.'),
+    kicker: copy('23:32 \u00b7 BAJO LOS \u00c1RBOLES', '11:32 P.M. \u00b7 UNDER THE TREES'),
     title: copy('Paula ya viene.', 'Paula is on her way.'),
     exploreHint: copy('Toca el caf\u00e9, el m\u00f3vil o la farola junto al Cart\u00f3grafo.', 'Tap the caf\u00e9, the phone or the lamppost beside the Cartographer.'),
     body: () => decisions.includes('block-save')
@@ -123,8 +123,8 @@ const scenes = [
       : localized('Llegas a la Plaza de Cervantes. Le escribes a Paula y qued\u00e1is en el caf\u00e9. Ella va de camino. Bajo los \u00e1rboles, ves al Cart\u00f3grafo junto a una farola.', 'You reach Plaza de Cervantes. You message Paula and agree to meet at the caf\u00e9. She is on her way. Beneath the trees, you see the Cartographer beside a lamppost.'),
     prompt: copy('\u00bfEsperas a Paula dentro o sigues sola?', 'Do you wait inside for Paula or keep walking alone?'),
     hotspots: [
-      { id: 'cafe', label: copy('El caf\u00e9', 'The caf\u00e9'), x: 22, y: 59, align: 'right', response: copy('La puerta se abre y suena la campanilla. Hay clientes y personal dentro. Puedes esperar ah\u00ed a Paula.', 'The door opens and its bell rings. Customers and staff are inside. You can wait there for Paula.') },
-      { id: 'phone', label: copy('Tu m\u00f3vil', 'Your phone'), x: 35, y: 62, align: 'left', response: copy('Paula confirma que est\u00e1 a cinco minutos. Puedes compartir tu ubicaci\u00f3n solo con ella mientras llega.', 'Paula says she is five minutes away. You can share your location with her only while she gets here.') },
+      { id: 'cafe', label: copy('El caf\u00e9', 'The caf\u00e9'), x: 15, y: 42, align: 'right', response: copy('La puerta se abre y suena la campanilla. Hay clientes y personal dentro. Puedes esperar ah\u00ed a Paula.', 'The door opens and its bell rings. Customers and staff are inside. You can wait there for Paula.') },
+      { id: 'phone', label: copy('Tu m\u00f3vil', 'Your phone'), x: 43, y: 47, align: 'left', response: copy('Paula confirma que est\u00e1 a cinco minutos. Puedes compartir tu ubicaci\u00f3n solo con ella mientras llega.', 'Paula says she is five minutes away. You can share your location with her only while she gets here.') },
       { id: 'cartographer', label: copy('La farola', 'The lamppost'), x: 78, y: 47, align: 'left', response: copy('La farola parpadea y se apaga. Cuando vuelve la luz, el Cart\u00f3grafo ya no est\u00e1 junto al poste.', 'The lamppost flickers and goes dark. When the light returns, the Cartographer is no longer beside it.') }
     ],
     choices: [
@@ -670,16 +670,16 @@ async function syncWetGlassScene() {
         dropletsPerSeconds: 45,
         dropletSize: [12, 25],
         smoothRaindrop: [.965, .995],
-        refractBase: .3,
-        refractScale: .42,
+        refractBase: .35,
+        refractScale: .5,
         raindropCompose: 'smoother',
         raindropLightPos: [-1, 1, 2, 0],
-        raindropDiffuseLight: [.22, .24, .28],
-        raindropShadowOffset: .58,
+        raindropDiffuseLight: [.56, .64, .76],
+        raindropShadowOffset: .22,
         raindropEraserSize: [.93, 1],
-        raindropSpecularLight: [.22, .25, .29],
-        raindropSpecularShininess: 180,
-        raindropLightBump: .86
+        raindropSpecularLight: [.84, .9, .98],
+        raindropSpecularShininess: 220,
+        raindropLightBump: .92
       });
       await wetGlassFx.start();
       wetGlassSource = source;
@@ -811,8 +811,12 @@ function renderEnding({ languageRefresh = false } = {}) {
   const hasPlayed = decisions.length > 0;
   const endedInCafe = ['share-private', 'post-cafe', 'return-light'].includes(lastDecision);
   const choseSupport = ['share-private', 'return-light'].includes(lastDecision);
+  reveal.dataset.outcome = !hasPlayed ? 'neutral' : choseSupport ? 'safe' : 'risk';
   const finalImage = endedInCafe ? 'assets/story/alcala-cafe.webp?v=alcala-cafe-20261124' : 'assets/story/alcala-portal-v2.webp?v=cartografo-visible-20261124';
-  if (!languageRefresh) setAmbientTrack(endedInCafe ? 'cafe' : 'street');
+  if (!languageRefresh) {
+    setAmbientTrack(endedInCafe ? 'cafe' : 'street');
+    if (hasPlayed) updateSoundtrackMood(choseSupport ? (riskScore === 0 ? 0 : 1) : 2);
+  }
   endingBackdrop.style.backgroundImage = `url("${finalImage}")`;
   endingKicker.textContent = !hasPlayed
     ? localized('ART\u00cdCULO 12 \u00b7 TU SOMBRA DIGITAL', 'ARTICLE 12 \u00b7 YOUR DIGITAL SHADOW')
@@ -1203,25 +1207,34 @@ function updateSoundControls(active, mode = 'none') {
   announce('audio', { active, mode });
 }
 
-function turnSoundOn() {
+function turnSoundOn({ userInitiated = false } = {}) {
   if (ambientOn) return;
   updateSoundtrackMood(tensionLevel);
-  storyMusic.volume = musicTargetVolume;
+  cancelAudioFade(licensedAmbience);
+  cancelAudioFade(storyMusic);
+  storyMusic.volume = 0;
+  licensedAmbience.volume = 0;
   storyMusic.play().catch(() => {});
+  const startPlayback = () => {
+    fadeAudioTo(licensedAmbience, ambienceTargetVolume, 650);
+    fadeAudioTo(storyMusic, musicTargetVolume, 900);
+    updateSoundControls(true, 'licensed-track');
+    if (currentScene >= 0 && !story.hidden) scheduleSceneAudio(currentScene);
+  };
   const playback = licensedAmbience.play();
   if (!playback?.then) {
-    updateSoundControls(true, 'licensed-track');
-    if (currentScene >= 0 && !story.hidden) scheduleSceneAudio(currentScene);
+    startPlayback();
     return;
   }
-  playback.then(() => {
-    updateSoundControls(true, 'licensed-track');
-    if (currentScene >= 0 && !story.hidden) scheduleSceneAudio(currentScene);
-  })
+  playback.then(startPlayback)
     .catch(() => {
-      soundLabel.textContent = t('retry');
+      storyMusic.pause();
+      storyMusic.currentTime = 0;
+      licensedAmbience.volume = ambienceTargetVolume;
+      storyMusic.volume = musicTargetVolume;
+      soundLabel.textContent = userInitiated ? t('retry') : t('music');
       soundState.textContent = 'OFF';
-      soundToggle.setAttribute('aria-label', t('soundError'));
+      soundToggle.setAttribute('aria-label', userInitiated ? t('soundError') : t('soundOffLabel'));
     });
 }
 
@@ -1548,7 +1561,7 @@ function toggleSoundFromControl() {
     turnSoundOff();
   } else {
     soundOptedOut = false;
-    turnSoundOn();
+    turnSoundOn({ userInitiated: true });
     playOpeningFluorescent();
   }
 }
